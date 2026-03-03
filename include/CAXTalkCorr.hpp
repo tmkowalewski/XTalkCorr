@@ -3,6 +3,7 @@
 
 // C++ Includes
 #include <iostream>
+#include <sstream>
 
 // ROOT Includes
 #include <TFile.h>

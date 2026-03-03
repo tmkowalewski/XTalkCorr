@@ -1,4 +1,4 @@
-# Makefile for XTalkCorr project
+# Makefile for CAXTalkCorr project
 
 # Directories
 SRC_DIR  := src
@@ -13,7 +13,7 @@ LDFLAGS   := `root-config --libs` -L~/.local/lib -lCASort -Wl,-rpath,~/.local/li
 DEBUGFLAGS := -g -O0
 
 # Target executable name
-TARGET := $(BIN_DIR)/XTalkCorr
+TARGET := $(BIN_DIR)/CAXTalkCorr
 
 # Source and object files
 SOURCES  := $(wildcard $(SRC_DIR)/*.cpp)
