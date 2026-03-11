@@ -23,13 +23,15 @@ int main(int argc, char* argv[])
     std::string outputFileName = argv[2];
 
     // Load histograms
-    auto histFile = TFile::Open(histFileName.c_str());
+    auto histFile = TFile::Open(histFileName.c_str(), "UPDATE");
     if (!histFile || histFile->IsZombie())
     {
         std::cerr << "Error opening file: " << histFileName << std::endl;
         return 1;
     }
     auto xtkHists = LoadXTalkHistograms(histFile);
+
+    gFile = histFile;
 
     // Build crosstalk matrices from histograms
     std::vector<TMatrixD> xtalkMatrices;
@@ -56,11 +58,6 @@ int main(int argc, char* argv[])
 
     auto mats = CACrosstalkCorrection::MakeCorrections(outputFileName);
     printf("[INFO] Generated crosstalk correction functions:\n");
-    auto testEnergies = std::array<double, 4>{4500.0, 511.0, 0.0, 0.0};
-    auto correctedEnergies = mats[0](testEnergies);
-    auto testSum = testEnergies[0] + testEnergies[1] + testEnergies[2] + testEnergies[3];
-    auto corrSum = correctedEnergies[0] + correctedEnergies[1] + correctedEnergies[2] + correctedEnergies[3];
-    printf("Sum: %f, Corr: %f\n", testSum, corrSum);
 
     return 0;
 }
